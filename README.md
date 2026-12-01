@@ -18,8 +18,9 @@ Mirror your Android phone's screen onto your car's **Android Auto** display — 
 
 ## Install
 
-1. Download the APK from the **car-screen-share-debug-apk** artifact of the latest
-   *Android build* run under the repo's **Actions** tab (or build it: `./gradlew assembleDebug`).
+1. Download the newest APK:
+   https://github.com/landam1-git/car-screen-share/releases/download/latest/app-debug.apk
+   (or build it: `./gradlew assembleDebug`).
 2. Install it on your phone (allow installs from your browser/file manager when asked).
 3. Open **Car Screen Share** and follow the four steps on screen:
    1. Grant location & notification permissions.
@@ -31,6 +32,15 @@ Mirror your Android phone's screen onto your car's **Android Auto** display — 
       non-Play-Store apps.
    4. Tap **Start sharing** and choose *Entire screen*.
 4. In the car, open **Car Screen Share** from the Android Auto launcher.
+
+If Android Auto doesn't list the app even with *Unknown sources* on, reinstall it so it's
+recorded as installed by the Play Store (from a computer, or from Termux on the phone via
+Wireless debugging):
+
+```sh
+adb uninstall com.example.carscreenshare
+adb install -i com.android.vending app-debug.apk
+```
 
 ## Limitations
 
